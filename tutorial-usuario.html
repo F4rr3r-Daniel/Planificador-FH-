@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Usuario - FH Dominicana</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 70px;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        h1 {
+            color: #11998e;
+            font-size: 2.3em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        
+        section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: #11998e;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #38ef7d;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: #f0fdf9;
+            border-radius: 15px;
+            border-left: 5px solid #11998e;
+            transition: transform 0.3s ease;
+        }
+        
+        .step:hover {
+            transform: translateX(10px);
+        }
+        
+        .step-icon {
+            font-size: 2em;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .step-content h3 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .step-content p {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .tip {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            margin-top: 15px;
+        }
+        
+        .tip strong {
+            color: #2e7d32;
+        }
+        
+        .important {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            margin-top: 15px;
+        }
+        
+        .important strong {
+            color: #e65100;
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #e8fdf0 0%, #d4f8e8 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .highlight h4 {
+            color: #11998e;
+            margin-bottom: 10px;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .action-card {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(17, 153, 142, 0.4);
+        }
+        
+        .action-card .icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .action-card h4 {
+            margin-bottom: 5px;
+        }
+        
+        .action-card p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .btn-demo {
+            display: inline-block;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 5px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .btn-demo:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(17, 153, 142, 0.4);
+        }
+        
+        .btn-back {
+            display: inline-block;
+            background: #333;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+        
+        .visual-demo {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        
+        .visual-demo h4 {
+            color: #11998e;
+            margin-bottom: 15px;
+        }
+        
+        .circle-demo {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            transition: transform 0.3s ease;
+        }
+        
+        .circle-empty {
+            background: #e0e0e0;
+            border: 3px solid #bdbdbd;
+        }
+        
+        .circle-filled {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            border: 3px solid #11998e;
+        }
+        
+        .circle:hover {
+            transform: scale(1.2);
+        }
+        
+        .progress-bar-demo {
+            height: 25px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%);
+            border-radius: 15px;
+            transition: width 0.5s ease;
+        }
+        
+        .priority-demo {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .priority-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        
+        .priority-alta {
+            background: #ffebee;
+            color: #c62828;
+            border: 2px solid #ef5350;
+        }
+        
+        .priority-media {
+            background: #fff8e1;
+            color: #f57f17;
+            border: 2px solid #ffc107;
+        }
+        
+        .priority-baja {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 2px solid #66bb6a;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+        }
+        
+        .footer-logo {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            section {
+                padding: 20px;
+            }
+            
+            .step {
+                flex-direction: column;
+            }
+            
+            .step-icon {
+                margin-bottom: 15px;
+            }
+            
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="tutorial-admin.html" class="btn-back">👈 Ir al Tutorial de Administrador</a>
+        
+        <header>
+            <div class="logo">👋</div>
+            <h1>Tutorial de Usuario</h1>
+            <p class="subtitle">FH Dominicana - Guía para Voluntarios y Usuarios</p>
+            <span class="badge">📖 Manual Simplificado</span>
+        </header>
+
+        <section>
+            <h2>📋 ¿Qué Puedes Hacer en Este Sistema?</h2>
+            
+            <div class="quick-actions">
+                <div class="action-card">
+                    <div class="icon">🏠</div>
+                    <h4>Ver Comunidades</h4>
+                    <p>Explora las 17 comunidades disponibles</p>
+                </div>
+                <div class="action-card">
+                    <div class="icon">✅</div>
+                    <h4>Marcar Asistencia</h4>
+                    <p>Registra la asistencia de cada niño</p>
+                </div>
+                <div class="action-card">
+                    <div class="icon">🔍</div>
+                    <h4>Buscar Niños</h4>
+                    <p>Encuentra niños rápidamente</p>
+                </div>
+                <div class="action-card">
+                    <div class="icon">📊</div>
+                    <h4>Ver Progreso</h4>
+                    <p>Revisa estadísticas de asistencia</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="index">
+            <h2>📑 Índice de Contenidos</h2>
+            <ul>
+                <li><a href="#iniciar">1. Cómo Iniciar en el Sistema</a></li>
+                <li><a href="#navegar">2. Navegar entre Comunidades</a></li>
+                <li><a href="#buscar">3. Buscar un Niño</a></li>
+                <li><a href="#asistencia">4. Marcar Asistencia</a></li>
+                <li><a href="#entender">5. Entender los Indicadores</a></li>
+                <li><a href="#progreso">6. Ver el Progreso</a></li>
+                <li><a href="#tips">7. Consejos Útiles</a></li>
+            </ul>
+        </section>
+
+        <section id="iniciar">
+            <h2>1. 🚀 Cómo Iniciar en el Sistema</h2>
+            
+            <div class="step">
+                <div class="step-icon">🌐</div>
+                <div class="step-content">
+                    <h3>Abrir la Aplicación</h3>
+                    <p>1. Abre tu navegador web (Chrome, Edge, Firefox, Safari)</p>
+                    <p>2. Ingresa la dirección de la aplicación FH Dominicana</p>
+                    <p>3. Verás el <strong>Dashboard Principal</strong> con todas las comunidades</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">👤</div>
+                <div class="step-content">
+                    <h3>Iniciar Sesión</h3>
+                    <p>Si el sistema requiere inicio de sesión:</p>
+                    <ul>
+                        <li>Ingresa tu <strong>nombre de usuario</strong></li>
+                        <li>Ingresa tu <strong>contraseña</strong></li>
+                        <li>Haz clic en <strong>"Entrar"</strong></li>
+                    </ul>
+                    <div class="tip">
+                        <strong>💡 Nota:</strong> Si eres voluntario, tu administrador te proporcionará las credenciales.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="navegar">
+            <h2>2. 🏠 Navegar entre Comunidades</h2>
+            
+            <div class="step">
+                <div class="step-icon">📊</div>
+                <div class="step-content">
+                    <h3>El Dashboard Principal</h3>
+                    <p>En la pantalla principal verás:</p>
+                    <ul>
+                        <li><strong>Tarjetas de colores:</strong> Cada una representa una comunidad</li>
+                        <li><strong>Nombre de la comunidad:</strong> Ej: "Batista", "El Guayabo"</li>
+                        <li><strong>Cantidad de niños:</strong> Total de registrados</li>
+                        <li><strong>Asistencia:</strong> Niñas y niños presentes hoy</li>
+                        <li><strong>Barra de progreso:</strong> Visual del avance</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">👆</div>
+                <div class="step-content">
+                    <h3>Entrar a una Comunidad</h3>
+                    <p>Para ver los niños de una comunidad:</p>
+                    <ol>
+                        <li>Busca la tarjeta de la comunidad en el dashboard</li>
+                        <li>Haz <strong>clic</strong> en la tarjeta</li>
+                        <li>Se abrirá la vista detallada de esa comunidad</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">🔙</div>
+                <div class="step-content">
+                    <h3>Volver al Dashboard</h3>
+                    <p>Para regresar a la vista principal:</p>
+                    <ul>
+                        <li>Haz clic en el botón <strong>"🏠 Volver"</strong> en la esquina superior izquierda</li>
+                        <li>O usa el botón <strong>"← Atrás"</strong> de tu navegador</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="buscar">
+            <h2>3. 🔍 Buscar un Niño</h2>
+            
+            <div class="step">
+                <div class="step-icon">🔤</div>
+                <div class="step-content">
+                    <h3>Usar la Barra de Búsqueda</h3>
+                    <p>Cuando estés dentro de una comunidad:</p>
+                    <ol>
+                        <li>Ubica la <strong>barra de búsqueda</strong> en la parte superior</li>
+                        <li>Escribe el <strong>nombre</strong> del niño que buscas</li>
+                        <li>Los resultados se filtrarán automáticamente</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">💡</div>
+                <div class="step-content">
+                    <h3>Consejos de Búsqueda</h3>
+                    <ul>
+                        <li>Puedes escribir <strong>nombre completo</strong> o solo <strong>parte del nombre</strong></li>
+                        <li>La búsqueda es <strong>instantánea</strong>, no necesitas presionar enter</li>
+                        <li>Si no encuentras a alguien, verifica que estás en la comunidad correcta</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="asistencia">
+            <h2>4. ✅ Marcar Asistencia</h2>
+            
+            <div class="step">
+                <div class="step-icon">👆</div>
+                <div class="step-content">
+                    <h3>Cómo Marcar que un Niño Asistió</h3>
+                    <p>Sigue estos pasos:</p>
+                    <ol>
+                        <li>Entra a la comunidad donde está el niño</li>
+                        <li>Busca el nombre del niño en la lista</li>
+                        <li>Haz <strong>clic en el círculo vacío</strong> junto a su nombre</li>
+                        <li>El círculo se llenará de <strong>color verde</strong></li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="visual-demo">
+                <h4>🎯 Ejemplo Visual:</h4>
+                <p>Así se ve antes y después de marcar asistencia:</p>
+                
+                <p style="margin: 15px 0 5px;"><strong>Antes (0 sesiones):</strong></p>
+                <div class="circle-demo">
+                    <div class="circle circle-empty">⚪</div>
+                    <div class="circle circle-empty">⚪</div>
+                    <div class="circle circle-empty">⚪</div>
+                    <div class="circle circle-empty">⚪</div>
+                    <div class="circle circle-empty">⚪</div>
+                </div>
+                
+                <p style="margin: 15px 0 5px;"><strong>Después de 3 clics (3 sesiones):</strong></p>
+                <div class="circle-demo">
+                    <div class="circle circle-filled">✓</div>
+                    <div class="circle circle-filled">✓</div>
+                    <div class="circle circle-filled">✓</div>
+                    <div class="circle circle-empty">⚪</div>
+                    <div class="circle circle-empty">⚪</div>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">🔢</div>
+                <div class="step-content">
+                    <h3>Múltiples Sesiones</h3>
+                    <p>Puedes hacer clic hasta <strong>5 veces</strong> para registrar múltiples visitas:</p>
+                    <ul>
+                        <li>1 clic = 1 sesión</li>
+                        <li>2 clics = 2 sesiones</li>
+                        <li>...</li>
+                        <li>5 clics = Asistencia completa de la semana</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">↩️</div>
+                <div class="step-content">
+                    <h3>Deshacer una Marca</h3>
+                    <p>Si te equivocaste:</p>
+                    <ul>
+                        <li>Simplemente haz <strong>clic de nuevo</strong> en el círculo</li>
+                        <li>Se desmarcará (quedará vacío)</li>
+                        <li>Puedes repetir hasta dejarlo en 0</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="entender">
+            <h2>5. 🎨 Entender los Indicadores</h2>
+            
+            <div class="step">
+                <div class="step-icon">🚦</div>
+                <div class="step-content">
+                    <h3>Indicadores de Prioridad</h3>
+                    <p>Cada niño tiene una etiqueta de prioridad:</p>
+                    
+                    <div class="priority-demo">
+                        <span class="priority-badge priority-alta">🔴 ALTA</span>
+                        <span class="priority-badge priority-media">🟡 MEDIA</span>
+                        <span class="priority-badge priority-baja">🟢 BAJA</span>
+                    </div>
+                    
+                    <p><strong>¿Qué significa?</strong></p>
+                    <ul>
+                        <li>🔴 <strong>Alta:</strong> Necesita atención especial</li>
+                        <li>🟡 <strong>Media:</strong> Requiere seguimiento regular</li>
+                        <li>🟢 <strong>Baja:</strong> Situación estable</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">📊</div>
+                <div class="step-content">
+                    <h3>Barra de Progreso</h3>
+                    <p>Cada niño tiene una barra que muestra:</p>
+                    
+                    <div class="progress-bar-demo">
+                        <div class="progress-fill" style="width: 60%;"></div>
+                    </div>
+                    <p style="color: #666; font-size: 0.9em;">Barra al 60% (3 de 5 sesiones)</p>
+                    
+                    <ul>
+                        <li>Barra <strong>corta</strong> = Poca asistencia</li>
+                        <li>Barra <strong>casi llena</strong> = Buena asistencia</li>
+                        <li>Barra <strong>llena</strong> = Asistencia completa</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">🎯</div>
+                <div class="step-content">
+                    <h3>Porcentaje de Asistencia</h3>
+                    <p>Junto a la barra verás un número como:</p>
+                    <ul>
+                        <li><strong>0%</strong> = No ha asistido ninguna vez</li>
+                        <li><strong>20%</strong> = Asistió 1 vez</li>
+                        <li><strong>40%</strong> = Asistió 2 veces</li>
+                        <li><strong>60%</strong> = Asistió 3 veces</li>
+                        <li><strong>80%</strong> = Asistió 4 veces</li>
+                        <li><strong>100%</strong> = Asistió 5 veces 🎉</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="progreso">
+            <h2>6. 📈 Ver el Progreso</h2>
+            
+            <div class="step">
+                <div class="step-icon">📊</div>
+                <div class="step-content">
+                    <h3>Progreso de la Comunidad</h3>
+                    <p>En la parte superior de cada comunidad verás:</p>
+                    <ul>
+                        <li><strong>Total:</strong> Niñas y niños registrados</li>
+                        <li><strong>Presentes hoy:</strong> Cantidad que asistió hoy</li>
+                        <li><strong>Barra grande:</strong> Progreso general de la comunidad</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">🎉</div>
+                <div class="step-content">
+                    <h3>¡Celebración!</h3>
+                    <p>Cuando TODOS los niños de una comunidad asisten:</p>
+                    <ul>
+                        <li>La barra llega al <strong>100%</strong></li>
+                        <li>¡Aparecerá una <strong>celebración con confeti</strong> en pantalla!</li>
+                        <li>¡Felicidades! Tu comunidad logró la meta 🎊</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="tips">
+            <h2>7. 💡 Consejos Útiles</h2>
+            
+            <div class="highlight">
+                <h4>✅ Antes de Empezar</h4>
+                <ul>
+                    <li>Asegúrate de estar en la comunidad correcta</li>
+                    <li>Revisa que tienes buena conexión a internet</li>
+                    <li>Ten a mano la lista de niños si la necesitas</li>
+                </ul>
+            </div>
+            
+            <div class="highlight">
+                <h4>⏰ Durante el Registro</h4>
+                <ul>
+                    <li>Marca la asistencia <strong>a medida que llegan</strong></li>
+                    <li>Usa la búsqueda si no encuentras a alguien</li>
+                    <li>Verifica twice (dos veces) antes de confirmar</li>
+                </ul>
+            </div>
+            
+            <div class="important">
+                <strong>⚠️ Recordatorio Importante:</strong>
+                <ul>
+                    <li>Los datos se guardan <strong>automáticamente</strong></li>
+                    <li>No necesitas guardar manualmente</li>
+                    <li>Si cierras la página, los datos <strong>no se pierden</strong></li>
+                </ul>
+            </div>
+            
+            <div class="tip">
+                <strong>🎯 Nota:</strong> Si eres administrador y necesitas cargar datos nuevos, contacta a tu supervisor para que te proporcione acceso a las funciones de carga de Excel.
+            </div>
+        </section>
+
+        <section>
+            <h2>❓ Preguntas Frecuentes</h2>
+            
+            <div class="step">
+                <div class="step-icon">❓</div>
+                <div class="step-content">
+                    <h3>¿Puedo registrar a un nuevo niño?</h3>
+                    <p>Si eres usuario regular, contacta al administrador para que agregue nuevos registros al sistema.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">❓</div>
+                <div class="step-content">
+                    <h3>¿Qué hago si no encuentro a un niño?</h3>
+                    <p>1. Verifica que estás en la comunidad correcta</p>
+                    <p>2. Intenta buscar con solo el nombre de pila</p>
+                    <p>3. Consulta con el administrador si el niño fue registrado</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">❓</div>
+                <div class="step-content">
+                    <h3>¿Se borran los datos si cierro la página?</h3>
+                    <p>¡No! Todos los cambios se guardan automáticamente en la nube. Puedes cerrar sin problema.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">❓</div>
+                <div class="step-content">
+                    <h3>¿Puedo usar esto en mi celular?</h3>
+                    <p>¡Sí! El sistema está diseñado para funcionar en computadoras, tablets y celulares.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>🚀 Acceso Rápido</h2>
+            <p style="text-align: center; margin-bottom: 20px;">
+                <a href="index.html" class="btn-demo">🏠 Ir al Dashboard</a>
+                <a href="tutorial-admin.html" class="btn-demo">📚 Tutorial de Administrador</a>
+            </p>
+        </section>
+
+        <footer>
+            <div class="footer-logo">🇩🇴</div>
+            <p><strong>Fundación Hermanos Dominicana</strong></p>
+            <p>Juntos por nuestra comunidad</p>
+            <p style="margin-top: 15px; opacity: 0.9;">© 2024 FH Dominicana</p>
+            <p style="font-size: 0.9em; opacity: 0.7;">¿Dudas? Contacta a tu coordinador</p>
+        </footer>
+    </div>
+</body>
+</html>

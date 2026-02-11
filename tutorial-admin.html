@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Administrador - FH Dominicana</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        
+        section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9ff;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .step:hover {
+            transform: translateX(10px);
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .step-content h3 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .step-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .tip {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            margin-top: 10px;
+        }
+        
+        .tip strong {
+            color: #856404;
+        }
+        
+        .warning {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            margin-top: 10px;
+        }
+        
+        .warning strong {
+            color: #721c24;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+        
+        th:first-child {
+            border-radius: 10px 0 0 0;
+        }
+        
+        th:last-child {
+            border-radius: 0 10px 0 0;
+        }
+        
+        tr:hover {
+            background: #f8f9ff;
+        }
+        
+        .highlight {
+            background: #e8f4ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .highlight h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        
+        .excel-icon {
+            display: inline-flex;
+            align-items: center;
+            background: #217346;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .community-item {
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+        
+        .btn-demo {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 5px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .btn-demo:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-back {
+            display: inline-block;
+            background: #333;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+        }
+        
+        .footer-logo {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            section {
+                padding: 20px;
+            }
+            
+            .step {
+                flex-direction: column;
+            }
+            
+            .step-number {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="tutorial-usuario.html" class="btn-back">👈 Ir al Tutorial de Usuario</a>
+        
+        <header>
+            <div class="logo">📚</div>
+            <h1>Tutorial del Administrador</h1>
+            <p class="subtitle">Sistema FH Dominicana - Gestión de Comunidades</p>
+            <span class="badge">🎓 Guía Completa</span>
+        </header>
+
+        <section>
+            <h2>📋 Índice de Contenidos</h2>
+            <ul>
+                <li><a href="#introduccion">1. Introducción al Panel de Administración</a></li>
+                <li><a href="#comunidades">2. Las 17 Comunidades del Sistema</a></li>
+                <li><a href="#cargar-excel">3. Cargar Datos desde Excel</a></li>
+                <li><a href="#gestionar-ninos">4. Gestionar Niños Registrados</a></li>
+                <li><a href="#asistencia">5. Registro y Seguimiento de Asistencia</a></li>
+                <li><a href="#reportes">6. Exportar Reportes</a></li>
+                <li><a href="#estadisticas">7. Estadísticas y Dashboard</a></li>
+            </ul>
+        </section>
+
+        <section id="introduccion">
+            <h2>1. 🎯 Introducción al Panel de Administración</h2>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Acceder al Panel de Administración</h3>
+                    <p>Para acceder al panel de administración:</p>
+                    <ul>
+                        <li>Abre tu navegador web (Chrome, Edge, Firefox)</li>
+                        <li>Ingresa la URL de la aplicación FH Dominicana</li>
+                        <li>Si tienes credenciales de administrador, inicia sesión con tu usuario y contraseña</li>
+                        <li>Si eres el usuario principal, tendrás acceso completo a todas las funciones</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Elementos Principales del Dashboard</h3>
+                    <p>El panel de administración incluye:</p>
+                    <ul>
+                        <li><strong>📊 Estadísticas Generales:</strong> Total de niños, comunidades, promedio de asistencia</li>
+                        <li><strong>🏠 Tarjetas de Comunidades:</strong> Acceso rápido a cada una de las 17 comunidades</li>
+                        <li><strong>📤 Botón de Carga:</strong> Para subir datos de niños</li>
+                        <li><strong>📥 Exportar:</strong> Para generar reportes</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="tip">
+                <strong>💡 Consejo:</strong> El dashboard te muestra una vista rápida del estado de todas las comunidades. Revísalo diariamente para identificar cuáles necesitan más atención.
+            </div>
+        </section>
+
+        <section id="comunidades">
+            <h2>2. 🏠 Las 17 Comunidades del Sistema</h2>
+            
+            <p>El sistema FH Dominicana gestiona las siguientes comunidades:</p>
+            
+            <div class="community-grid">
+                <div class="community-item">1. Batista</div>
+                <div class="community-item">2. Canada del Miguel</div>
+                <div class="community-item">3. Carmonial</div>
+                <div class="community-item">4. Cruz de Vicente</div>
+                <div class="community-item">5. El Guanito</div>
+                <div class="community-item">6. El Guayabo</div>
+                <div class="community-item">7. El Naranjo</div>
+                <div class="community-item">8. Guayabal</div>
+                <div class="community-item">9. Guayabo Dulce</div>
+                <div class="community-item">10. Hondo Valle</div>
+                <div class="community-item">11. Juan Santiago</div>
+                <div class="community-item">12. La Colonia</div>
+                <div class="community-item">13. La Culebra</div>
+                <div class="community-item">14. La Estancia - ZF</div>
+                <div class="community-item">15. La Guama</div>
+                <div class="community-item">16. La Guazara</div>
+                <div class="community-item">17. La Jagua</div>
+            </div>
+            
+            <div class="highlight">
+                <h4>🎨 Colores por Comunidad</h4>
+                <p>Cada comunidad tiene un color asignado para identificarla fácilmente:</p>
+                <ul>
+                    <li>🔵 <strong>Azul:</strong> Batista, El Guayabo</li>
+                    <li>🟢 <strong>Verde:</strong> Canada del Miguel, La Culebra</li>
+                    <li>🟠 <strong>Naranja:</strong> Carmonial, Guayabal</li>
+                    <li>🔴 <strong>Rojo:</strong> Cruz de Vicente, El Naranjo</li>
+                    <li>🟣 <strong>Morado:</strong> El Guanito, La Guama</li>
+                    <li>🟡 <strong>Amarillo:</strong> Guayabo Dulce, La Guazara</li>
+                    <li>💚 <strong>Esmeralda:</strong> Hondo Valle, La Estancia</li>
+                    <li>💙 <strong>Cielo:</strong> Juan Santiago, La Jagua</li>
+                    <li>🌿 <strong>Natural:</strong> La Colonia</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="cargar-excel">
+            <h2>3. 📤 Cargar Datos desde Excel</h2>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Preparar tu Archivo Excel</h3>
+                    <p>Antes de cargar los datos, asegúrate de que tu archivo Excel tenga el siguiente formato:</p>
+                </div>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Columna</th>
+                        <th>Descripción</th>
+                        <th>Ejemplo</th>
+                        <th>¿Obligatorio?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Nombre</strong></td>
+                        <td>Nombre completo del niño/a</td>
+                        <td>Juan Pérez Martínez</td>
+                        <td>✅ Sí</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Edad</strong></td>
+                        <td>Número de años</td>
+                        <td>12</td>
+                        <td>✅ Sí</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fecha Nacimiento</strong></td>
+                        <td>Formato AAAA-MM-DD</td>
+                        <td>2012-03-15</td>
+                        <td>✅ Sí</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Teléfono Tutor</strong></td>
+                        <td>Contacto familiar</td>
+                        <td>809-123-4567</td>
+                        <td>✅ Sí</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Prioridad</strong></td>
+                        <td>Alta, Media o Baja</td>
+                        <td>Alta</td>
+                        <td>✅ Sí</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="warning">
+                <strong>⚠️ Importante:</strong>
+                <ul>
+                    <li>No incluyas filas de encabezado personalizadas - usa los nombres exactos</li>
+                    <li>Los datos se cargarán en la comunidad que selecciones al momento de subir</li>
+                    <li>El archivo debe estar en formato .xlsx o .xls</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Proceso de Carga</h3>
+                    <p>Para cargar los datos:</p>
+                    <ul>
+                        <li>Haz clic en el botón <strong>"📤 Subir Excel"</strong> en la comunidad correspondiente</li>
+                        <li>Arrastra tu archivo Excel a la zona designada o haz clic para seleccionarlo</li>
+                        <li>Espera a que el sistema procese el archivo</li>
+                        <li>Verifica los datos cargados en la tabla</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Ejemplo de Archivo Excel</h3>
+                    <p>Tu archivo Excel debe verse similar a este:</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Edad</th>
+                                <th>Fecha Nacimiento</th>
+                                <th>Teléfono Tutor</th>
+                                <th>Prioridad</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>María García Rodríguez</td>
+                                <td>10</td>
+                                <td>2014-06-20</td>
+                                <td>809-555-1234</td>
+                                <td>Alta</td>
+                            </tr>
+                            <tr>
+                                <td>Pedro Hernández López</td>
+                                <td>12</td>
+                                <td>2012-11-05</td>
+                                <td>809-555-5678</td>
+                                <td>Media</td>
+                            </tr>
+                            <tr>
+                                <td>Ana Lucía Martínez</td>
+                                <td>8</td>
+                                <td>2016-02-28</td>
+                                <td>809-555-9012</td>
+                                <td>Baja</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="tip">
+                <strong>💡 Consejo Pro:</strong> Crea un archivo Excel por comunidad. Esto facilita la organización y te permite cargar incrementalmente sin riesgo de duplicados.
+            </div>
+        </section>
+
+        <section id="gestionar-ninos">
+            <h2>4. 👥 Gestionar Niños Registrados</h2>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Ver Lista de Niños</h3>
+                    <p>Para ver todos los niños de una comunidad:</p>
+                    <ul>
+                        <li>Haz clic en la tarjeta de la comunidad deseada</li>
+                        <li>Se abrirá una vista detallada con todos los niños registrados</li>
+                        <li>Usa la barra de búsqueda para filtrar por nombre</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Información Visible por Niño</h3>
+                    <p>Cada registro muestra:</p>
+                    <ul>
+                        <li>📛 <strong>Nombre:</strong> Nombre completo del niño/a</li>
+                        <li>🎂 <strong>Edad:</strong> Años del participante</li>
+                        <li>📅 <strong>Cumpleaños:</strong> Fecha de nacimiento</li>
+                        <li>📞 <strong>Teléfono Tutor:</strong> Contacto familiar</li>
+                        <li>⚡ <strong>Prioridad:</strong> Indicador visual (Alta=Rojo, Media=Amarillo, Baja=Verde)</li>
+                        <li>✅ <strong>Asistencia:</strong> Círculos para marcar sesiones (0-5)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Eliminar Registros</h3>
+                    <p>Para eliminar un niño del sistema:</p>
+                    <ul>
+                        <li>Busca el niño que deseas eliminar</li>
+                        <li>Pasa el mouse sobre la tarjeta del niño</li>
+                        <li>Haz clic en el botón <strong>"🗑️ Eliminar"</strong></li>
+                        <li>Confirma la eliminación en el mensaje emergente</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="warning">
+                <strong>⚠️ Precaución:</strong> La eliminación es permanente. No se puede deshacer. Verifica bien antes de confirmar.
+            </div>
+        </section>
+
+        <section id="asistencia">
+            <h2>5. ✅ Registro y Seguimiento de Asistencia</h2>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Marcar Asistencia Individual</h3>
+                    <p>Para registrar la asistencia de un niño:</p>
+                    <ul>
+                        <li>Busca el niño en la lista de la comunidad</li>
+                        <li>Haz clic en el círculo vacío junto a su nombre</li>
+                        <li>El círculo se llenará indicando una sesión asistida</li>
+                        <li>Puedes hacer clic hasta 5 veces para registrar múltiples sesiones</li>
+                    </ul>
+                    <p><strong>Estados de los círculos:</strong></p>
+                    <ul>
+                        <li>⚪ Vacío: No ha asistido</li>
+                        <li>🟢 Verde (1-3): Poca asistencia</li>
+                        <li>🟡 Amarillo (4): Buena asistencia</li>
+                        <li>🟢 Verde Brillante (5): Asistencia completa</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Barra de Progreso de Asistencia</h3>
+                    <p>Cada niño tiene una barra de progreso que muestra:</p>
+                    <ul>
+                        <li>El porcentaje de sesiones asistidas</li>
+                        <li>Un indicador numérico (X/5 sesiones)</li>
+                        <li>Color que cambia según el progreso</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Progreso General de la Comunidad</h3>
+                    <p>En la vista de comunidad verás:</p>
+                    <ul>
+                        <li><strong>Total de niños:</strong> Cantidad de registrados</li>
+                        <li><strong>Asistencia hoy:</strong> Cuántos asistieron hoy</li>
+                        <li><strong>Porcentaje:</strong> Progreso general de la comunidad</li>
+                        <li><strong>Barra animada:</strong> Visual del progreso colectivo</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="tip">
+                <strong>🎉 Celebración:</strong> Cuando una comunidad alcanza el 100% de asistencia, ¡el sistema mostrará una celebración con confeti!
+            </div>
+        </section>
+
+        <section id="reportes">
+            <h2>6. 📥 Exportar Reportes</h2>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Exportar por Comunidad</h3>
+                    <p>Para generar un reporte de una comunidad específica:</p>
+                    <ul>
+                        <li>Ingresa a la comunidad deseada</li>
+                        <li>Haz clic en el botón <strong>"📥 Exportar Excel"</strong></li>
+                        <li>Se descargará un archivo .xlsx con todos los datos</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Contenido del Reporte Exportado</h3>
+                    <p>El archivo exportado incluye:</p>
+                    <ul>
+                        <li>Lista completa de niños</li>
+                        <li>Información de contacto</li>
+                        <li>Estado de asistencia (sesiones asistidas)</li>
+                        <li>Porcentaje individual de participación</li>
+                        <li>Fecha de registro en el sistema</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="estadisticas">
+            <h2>7. 📊 Estadísticas y Dashboard</h2>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Métricas Principales</h3>
+                    <p>El dashboard muestra:</p>
+                    <ul>
+                        <li>👥 <strong>Total de Niños:</strong> Suma de todos los registrados</li>
+                        <li>✅ <strong>Asistencia Total:</strong> Sesiones acumuladas</li>
+                        <li>🏠 <strong>Comunidades:</strong> Número de comunidades activas</li>
+                        <li>📈 <strong>Promedio:</strong> Asistencia promedio por comunidad</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Tarjetas de Comunidades</h3>
+                    <p>Cada comunidad muestra:</p>
+                    <ul>
+                        <li>🎨 Color identificador único</li>
+                        <li>📛 Nombre de la comunidad</li>
+                        <li>👥 Cantidad de niños registrados</li>
+                        <li>✅ Número de presentes hoy</li>
+                        <li>📊 Barra de progreso animada</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>🚀 Acceso Rápido</h2>
+            <p style="text-align: center; margin-bottom: 20px;">
+                <a href="index.html" class="btn-demo">🏠 Ir al Dashboard</a>
+                <a href="tutorial-usuario.html" class="btn-demo">📖 Tutorial de Usuario</a>
+            </p>
+        </section>
+
+        <footer>
+            <div class="footer-logo">🇩🇴</div>
+            <p><strong>Fundación Hermanos Dominicana</strong></p>
+            <p>Sistema de Gestión de Comunidades</p>
+            <p style="margin-top: 15px; opacity: 0.8;">© 2024 FH Dominicana - Todos los derechos reservados</p>
+        </footer>
+    </div>
+</body>
+</html>
